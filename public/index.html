@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecomap - Locais Ecológicos</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"><img class="logoimg" src="/images/logo (1).png"></div>
+                    <span class="logo-text">Ecomap</span>
+                </div>
+                <nav class="nav">
+                    <a href="#home" class="nav-link active" data-page="home">Home</a>
+                    <a href="#map" class="nav-link" data-page="map">Mapa</a>
+                    <a href="#add" class="nav-link" data-page="add">Adicionar</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="badge">
+                            <span>Descubra lugares incríveis</span>
+                        </div>
+                        <h1 class="hero-title">
+                            Explore locais
+                            <span class="text-green">ecológicos</span>
+                        </h1>
+                        <p class="hero-subtitle">
+                            Descubra e compartilhe os melhores lugares sustentáveis da sua comunidade.
+                            Conecte-se com a natureza de forma consciente.
+                        </p>
+                        <div class="search-box">
+                            <input type="text" id="search-input" placeholder="Pesquisar por nome, descrição ou localização...">
+                            <span class="search-icon"><img class="lupa" src="/images/lupa (1).png"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters and Results -->
+            <div class="container">
+                <div class="filters">
+                    <button class="filter-btn active" data-category="all">Todos</button>
+                    <button class="filter-btn" data-category="parque">Parques</button>
+                    <button class="filter-btn" data-category="trilha">Trilhas</button>
+                    <button class="filter-btn" data-category="praia">Praias</button>
+                    <button class="filter-btn" data-category="cachoeira">Cachoeiras</button>
+                    <button class="filter-btn" data-category="jardim_botanico">Jardins</button>
+                    <button class="filter-btn" data-category="area_preservacao">Preservação</button>
+                </div>
+
+                <p class="results-count" id="results-count">0 locais encontrados</p>
+
+                <div class="locations-grid" id="locations-grid">
+                    <!-- Cards serão inseridos aqui via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Page -->
+        <section id="map-page" class="page">
+            <div id="map" style="height: calc(100vh - 80px);"></div>
+            <div class="map-info">
+                <div class="map-badge">
+                    <span class="pulse-dot"></span>
+                    <span id="map-count">0 locais marcados</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Location Page -->
+        <section id="add-page" class="page">
+            <div class="container">
+                <div class="add-header">
+                    <h1>Adicionar Local Ecológico</h1>
+                    <p>Compartilhe um lugar especial com a comunidade</p>
+                </div>
+
+                <form id="add-form" class="form-card" enctype="multipart/form-data">
+                    <div class="form-header">
+                        <h2>📍 Informações do Local</h2>
+                    </div>
+                    <div class="form-content">
+                        <div class="form-group">
+                            <label>Nome do Local *</label>
+                            <input type="text" name="nome" placeholder="Ex: Parque da Cidade" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Descrição *</label>
+                            <textarea name="descricao" rows="5" placeholder="Descreva o local, suas características e por que vale a pena visitar..." required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Categoria *</label>
+                                <select name="categoria" required>
+                                    <option value="parque">Parque</option>
+                                    <option value="trilha">Trilha</option>
+                                    <option value="reserva">Reserva</option>
+                                    <option value="praia">Praia</option>
+                                    <option value="cachoeira">Cachoeira</option>
+                                    <option value="jardim_botanico">Jardim Botânico</option>
+                                    <option value="area_preservacao">Área de Preservação</option>
+                                    <option value="outro">Outro</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Acessibilidade</label>
+                                <select name="acessibilidade">
+                                    <option value="facil">Fácil Acesso</option>
+                                    <option value="moderado" selected>Acesso Moderado</option>
+                                    <option value="dificil">Acesso Difícil</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Endereço</label>
+                            <input type="text" name="endereco" placeholder="Rua, número, bairro, cidade">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Latitude *</label>
+                                <input type="number" step="any" name="latitude" placeholder="-23.5505" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Longitude *</label>
+                                <input type="number" step="any" name="longitude" placeholder="-46.6333" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Imagem do Local</label>
+                            <input type="file" name="imagem" accept="image/*">
+                            <small style="color: var(--gray-600); display: block; margin-top: 0.5rem;">
+                                Formatos aceitos: JPG, PNG, GIF (máx. 5MB)
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Características (separadas por vírgula)</label>
+                            <input type="text" name="caracteristicas" placeholder="Ex: Estacionamento, Trilhas, Banheiros">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="cancelarEdicao()">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Adicionar Local</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Location Details Modal -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close" onclick="fecharModal()">✕</button>
+                <div id="modal-body">
+                    <!-- Detalhes serão inseridos aqui -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span><img class="logofot" src="/images/logobranca.png"> Ecomap</span>
+                </div>
+                <p>Compartilhando locais ecológicos para um futuro sustentável</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/js/script.js"></script>
+</body>
+</html>
